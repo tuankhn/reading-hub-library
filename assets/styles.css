@@ -667,6 +667,7 @@ pre {
 /* Reading Appearance Trigger & Popover */
 .appearance-trigger {
   gap: 0.45rem;
+  anchor-name: --appearance-btn;
 }
 
 .swatch-dot {
@@ -694,8 +695,9 @@ pre {
   box-shadow: var(--shadow-md);
 }
 
-@supports (position-area: block-end) {
+@supports (position-area: block-end) and (anchor-name: --a) {
   .appearance-popover {
+    position-anchor: --appearance-btn;
     inset: auto;
     margin: 0.45rem 0 0;
     position-area: block-end span-inline-start;
@@ -703,7 +705,7 @@ pre {
   }
 }
 
-@supports not (position-area: block-end) {
+@supports not ((position-area: block-end) and (anchor-name: --a)) {
   .appearance-popover {
     position: fixed;
     inset: calc(var(--header-h) + 0.4rem) 0.9rem auto auto;
