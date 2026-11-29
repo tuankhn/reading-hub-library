@@ -150,47 +150,105 @@
     if (booksEl) booksEl.textContent = `${booksCols.length} sách`;
   }
 
-  // ---- Color Scheme Toggle (Follows modern-web-guidance dark-mode-toggle) ----
+  // ---- Reading Appearance (5 Eye-Care Palettes + Auto + Font Scale) ----
+  if (!Object.hasOwn(HTMLElement.prototype, "popover")) {
+    import("https://unpkg.com/@oddbird/popover-polyfill@latest/dist/popover.min.js").catch(() => {});
+  }
+
+  const THEME_SCHEMES = {
+    sepia: "light",
+    sage: "light",
+    mist: "light",
+    dusk: "dark",
+    night: "dark"
+  };
+
   const schemeMeta = document.querySelector('meta[name="color-scheme"]');
-  const osDarkMql = window.matchMedia("(prefers-color-scheme: dark)");
+  const themeGrid = document.getElementById("themePaletteGrid");
+  const fontGroup = document.getElementById("fontSizeGroup");
 
-  function getStoredScheme() {
-    try {
-      const v = localStorage.getItem("color-scheme");
-      return v === "light" || v === "dark" ? v : null;
-    } catch {
-      return null;
-    }
+  function getActiveTheme() {
+    const attr = document.documentElement.dataset.theme;
+    return attr && THEME_SCHEMES[attr] ? attr : "auto";
   }
 
-  function applySchemeOverride(val) {
-    schemeMeta.content = val || "light dark";
+  function getActiveFont() {
+    const attr = document.documentElement.dataset.font;
+    return attr === "sm" || attr === "lg" ? attr : "md";
   }
 
-  document.getElementById("themeToggleBtn").addEventListener("click", () => {
-    const stored = getStoredScheme();
-    const currentRendered = stored ?? (osDarkMql.matches ? "dark" : "light");
-    const target = currentRendered === "dark" ? "light" : "dark";
-    const systemCurrent = osDarkMql.matches ? "dark" : "light";
-
-    try {
-      if (target === systemCurrent) {
-        localStorage.removeItem("color-scheme");
-        applySchemeOverride(null);
-      } else {
-        localStorage.setItem("color-scheme", target);
-        applySchemeOverride(target);
+  function applyReadingTheme(themeKey, persist = true) {
+    const valid = themeKey && THEME_SCHEMES[themeKey] ? themeKey : "auto";
+    if (valid === "auto") {
+      delete document.documentElement.dataset.theme;
+      schemeMeta.content = "light dark";
+      if (persist) {
+        try {
+          localStorage.removeItem("reading-hub.theme");
+          localStorage.removeItem("color-scheme");
+        } catch {}
       }
-    } catch {
-      applySchemeOverride(target);
+    } else {
+      document.documentElement.dataset.theme = valid;
+      schemeMeta.content = THEME_SCHEMES[valid];
+      if (persist) {
+        try {
+          localStorage.setItem("reading-hub.theme", valid);
+          localStorage.removeItem("color-scheme");
+        } catch {}
+      }
     }
+    syncAppearanceControls();
+  }
+
+  function applyReadingFont(fontKey, persist = true) {
+    const valid = fontKey === "sm" || fontKey === "lg" ? fontKey : "md";
+    if (valid === "md") {
+      delete document.documentElement.dataset.font;
+      if (persist) {
+        try {
+          localStorage.removeItem("reading-hub.font");
+        } catch {}
+      }
+    } else {
+      document.documentElement.dataset.font = valid;
+      if (persist) {
+        try {
+          localStorage.setItem("reading-hub.font", valid);
+        } catch {}
+      }
+    }
+    syncAppearanceControls();
+  }
+
+  function syncAppearanceControls() {
+    const curTheme = getActiveTheme();
+    const curFont = getActiveFont();
+    themeGrid?.querySelectorAll("[data-theme-pick]").forEach((btn) => {
+      btn.setAttribute("aria-pressed", String(btn.dataset.themePick === curTheme));
+    });
+    fontGroup?.querySelectorAll("[data-font-pick]").forEach((btn) => {
+      btn.setAttribute("aria-pressed", String(btn.dataset.fontPick === curFont));
+    });
+  }
+
+  themeGrid?.querySelectorAll("[data-theme-pick]").forEach((btn) => {
+    btn.addEventListener("click", () => applyReadingTheme(btn.dataset.themePick, true));
+  });
+
+  fontGroup?.querySelectorAll("[data-font-pick]").forEach((btn) => {
+    btn.addEventListener("click", () => applyReadingFont(btn.dataset.fontPick, true));
   });
 
   window.addEventListener("storage", (e) => {
-    if (e.key === "color-scheme") {
-      applySchemeOverride(e.newValue === "light" || e.newValue === "dark" ? e.newValue : null);
+    if (e.key === "reading-hub.theme") {
+      applyReadingTheme(e.newValue || "auto", false);
+    } else if (e.key === "reading-hub.font") {
+      applyReadingFont(e.newValue || "md", false);
     }
   });
+
+  syncAppearanceControls();
 
   // ---- Mobile Navigation Drawer (<dialog> + scroll-snap + IntersectionObserver) ----
   const drawer = document.getElementById("navDrawer");

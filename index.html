@@ -6,10 +6,19 @@
   <meta name="color-scheme" content="light dark" />
   <script>
     try {
-      const savedScheme = localStorage.getItem("color-scheme");
-      if (savedScheme === "light" || savedScheme === "dark") {
-        document.querySelector('meta[name="color-scheme"]').content = savedScheme;
+      const THEME_SCHEMES = { sepia: "light", sage: "light", mist: "light", dusk: "dark", night: "dark" };
+      let t = localStorage.getItem("reading-hub.theme");
+      if (!t) {
+        const legacy = localStorage.getItem("color-scheme");
+        if (legacy === "light") t = "sepia";
+        else if (legacy === "dark") t = "dusk";
       }
+      if (t && THEME_SCHEMES[t]) {
+        document.documentElement.dataset.theme = t;
+        document.querySelector('meta[name="color-scheme"]').content = THEME_SCHEMES[t];
+      }
+      const f = localStorage.getItem("reading-hub.font");
+      if (f === "sm" || f === "lg") document.documentElement.dataset.font = f;
     } catch {}
   </script>
   <title>Reading Hub — Kiến thức Kỹ thuật &amp; Thư viện Sách</title>
@@ -75,28 +84,74 @@
           <kbd class="search-kbd" aria-hidden="true">/</kbd>
         </button>
 
-        <button type="button" class="icon-btn theme-toggle" id="themeToggleBtn">
-          <span class="theme-opt theme-opt-to-dark">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79z" />
-            </svg>
-            <span class="sr-only">Chuyển sang giao diện tối</span>
-          </span>
-          <span class="theme-opt theme-opt-to-light">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <circle cx="12" cy="12" r="4" />
-              <line x1="12" y1="2" x2="12" y2="4" />
-              <line x1="12" y1="20" x2="12" y2="22" />
-              <line x1="4.93" y1="4.93" x2="6.34" y2="6.34" />
-              <line x1="17.66" y1="17.66" x2="19.07" y2="19.07" />
-              <line x1="2" y1="12" x2="4" y2="12" />
-              <line x1="20" y1="12" x2="22" y2="12" />
-              <line x1="4.93" y1="19.07" x2="6.34" y2="17.66" />
-              <line x1="17.66" y1="6.34" x2="19.07" y2="4.93" />
-            </svg>
-            <span class="sr-only">Chuyển sang giao diện sáng</span>
-          </span>
+        <button
+          type="button"
+          class="icon-btn appearance-trigger"
+          id="appearanceBtn"
+          popovertarget="appearancePopover"
+          aria-label="Màu nền và cỡ chữ đọc sách"
+        >
+          <span class="swatch-dot" aria-hidden="true"></span>
+          <span class="appearance-label">Màu đọc</span>
         </button>
+
+        <div id="appearancePopover" popover="auto" class="appearance-popover" role="group" aria-label="Tùy chỉnh màu nền và cỡ chữ">
+          <div class="ap-section">
+            <div class="ap-heading">Màu nền dịu mắt</div>
+            <div class="ap-theme-grid" id="themePaletteGrid">
+              <button type="button" class="ap-theme-btn" data-theme-pick="auto" aria-pressed="true">
+                <span class="ap-swatch ap-swatch-auto" aria-hidden="true"></span>
+                <span class="ap-theme-meta">
+                  <span class="ap-theme-name">Tự động</span>
+                  <span class="ap-theme-desc">Ngày Giấy ấm · Đêm Chạng vạng</span>
+                </span>
+              </button>
+              <button type="button" class="ap-theme-btn" data-theme-pick="sepia" aria-pressed="false">
+                <span class="ap-swatch" style="background:#F4EFE4;border-color:#C9BEA8;color:#7C4D2B" aria-hidden="true">Aa</span>
+                <span class="ap-theme-meta">
+                  <span class="ap-theme-name">Giấy ấm (Sepia)</span>
+                  <span class="ap-theme-desc">Ấm dịu như trang sách giấy</span>
+                </span>
+              </button>
+              <button type="button" class="ap-theme-btn" data-theme-pick="sage" aria-pressed="false">
+                <span class="ap-swatch" style="background:#EBF1EB;border-color:#B7C8B6;color:#256044" aria-hidden="true">Aa</span>
+                <span class="ap-theme-meta">
+                  <span class="ap-theme-name">Xanh trà (Sage)</span>
+                  <span class="ap-theme-desc">Thư giãn mắt khi học nhiều giờ</span>
+                </span>
+              </button>
+              <button type="button" class="ap-theme-btn" data-theme-pick="mist" aria-pressed="false">
+                <span class="ap-swatch" style="background:#EEF2F6;border-color:#BECADA;color:#0E5A6D" aria-hidden="true">Aa</span>
+                <span class="ap-theme-meta">
+                  <span class="ap-theme-name">Sương mai (Mist)</span>
+                  <span class="ap-theme-desc">Sáng mát, giảm chói trắng</span>
+                </span>
+              </button>
+              <button type="button" class="ap-theme-btn" data-theme-pick="dusk" aria-pressed="false">
+                <span class="ap-swatch" style="background:#211F1C;border-color:#453F39;color:#DFA068" aria-hidden="true">Aa</span>
+                <span class="ap-theme-meta">
+                  <span class="ap-theme-name">Chạng vạng (Dim)</span>
+                  <span class="ap-theme-desc">Tối ấm vừa phải, không lóa chữ</span>
+                </span>
+              </button>
+              <button type="button" class="ap-theme-btn" data-theme-pick="night" aria-pressed="false">
+                <span class="ap-swatch" style="background:#11171E;border-color:#2D3C4E;color:#62C3D8" aria-hidden="true">Aa</span>
+                <span class="ap-theme-meta">
+                  <span class="ap-theme-name">Đêm sâu (Slate)</span>
+                  <span class="ap-theme-desc">Nền tối dịu đọc ban đêm</span>
+                </span>
+              </button>
+            </div>
+          </div>
+          <div class="ap-section ap-section-font">
+            <div class="ap-heading">Cỡ chữ bài đọc</div>
+            <div class="ap-font-row" id="fontSizeGroup" role="group" aria-label="Cỡ chữ">
+              <button type="button" class="ap-font-btn" data-font-pick="sm" aria-pressed="false">Nhỏ gọn</button>
+              <button type="button" class="ap-font-btn" data-font-pick="md" aria-pressed="true">Mặc định</button>
+              <button type="button" class="ap-font-btn" data-font-pick="lg" aria-pressed="false">Rộng rãi</button>
+            </div>
+          </div>
+        </div>
       </div>
     </div>
   </header>

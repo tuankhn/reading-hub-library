@@ -13,63 +13,63 @@
     color-scheme: light;
   }
 
-  /* Raw Light Tokens — Mineral Daylight & Deep Petrol Ink */
-  --bg-l: #F4F6F8;
-  --bg-subtle-l: #EAEFF4;
-  --surface-l: #FFFFFF;
-  --surface-tint-l: #EDF2F7;
-  --border-l: #CCD6E0;
-  --border-subtle-l: #DEE6EE;
-  --heading-l: #0F1A24;
-  --text-l: #1E2C3A;
-  --muted-l: #4A5B6B;
-  --accent-l: #0E5A6D;
-  --accent-strong-l: #094453;
+  /* Default Auto Light Tokens — Giấy ấm Sepia (Eye-Care Default) */
+  --bg-l: #F4EFE4;
+  --bg-subtle-l: #EAE3D4;
+  --surface-l: #FAF6ED;
+  --surface-tint-l: #EFE8DA;
+  --border-l: #D4CAB6;
+  --border-subtle-l: #E2DAC8;
+  --heading-l: #201C17;
+  --text-l: #2D2822;
+  --muted-l: #5C5449;
+  --accent-l: #7C4D2B;
+  --accent-strong-l: #61391D;
   --accent-ink-l: #FFFFFF;
-  --accent-wash-l: rgba(14, 90, 109, 0.085);
-  --accent-border-l: rgba(14, 90, 109, 0.3);
-  --success-l: #1B6B46;
-  --success-wash-l: rgba(27, 107, 70, 0.1);
-  --warn-l: #8C5310;
-  --warn-wash-l: rgba(140, 83, 16, 0.09);
-  --danger-l: #A32F2A;
-  --danger-wash-l: rgba(163, 47, 42, 0.1);
-  --info-l: #1F4E8C;
-  --info-wash-l: rgba(31, 78, 140, 0.1);
-  --hover-l: rgba(15, 26, 36, 0.05);
-  --shadow-sm-l: 0 2px 6px rgba(15, 26, 36, 0.06);
-  --shadow-md-l: 0 12px 32px -8px rgba(15, 26, 36, 0.16);
-  --scroll-thumb-l: #758696;
-  --scroll-track-l: #EAEFF4;
+  --accent-wash-l: rgba(124, 77, 43, 0.095);
+  --accent-border-l: rgba(124, 77, 43, 0.3);
+  --success-l: #216640;
+  --success-wash-l: rgba(33, 102, 64, 0.1);
+  --warn-l: #885012;
+  --warn-wash-l: rgba(136, 80, 18, 0.095);
+  --danger-l: #9D3228;
+  --danger-wash-l: rgba(157, 50, 40, 0.1);
+  --info-l: #254F86;
+  --info-wash-l: rgba(37, 79, 134, 0.1);
+  --hover-l: rgba(32, 28, 23, 0.055);
+  --shadow-sm-l: 0 2px 6px rgba(32, 28, 23, 0.06);
+  --shadow-md-l: 0 12px 32px -8px rgba(32, 28, 23, 0.18);
+  --scroll-thumb-l: #857B6C;
+  --scroll-track-l: #EAE3D4;
 
-  /* Raw Dark Tokens — Deep Slate & Mineral Cyan */
-  --bg-d: #0E141B;
-  --bg-subtle-d: #131B24;
-  --surface-d: #18222D;
-  --surface-tint-d: #1E2A38;
-  --border-d: #2C3B4C;
-  --border-subtle-d: #22303F;
-  --heading-d: #ECF2F7;
-  --text-d: #D2DCE6;
-  --muted-d: #8FA3B6;
-  --accent-d: #5CC2D6;
-  --accent-strong-d: #8CD9E8;
-  --accent-ink-d: #081820;
-  --accent-wash-d: rgba(92, 194, 214, 0.12);
-  --accent-border-d: rgba(92, 194, 214, 0.34);
-  --success-d: #68CA92;
-  --success-wash-d: rgba(104, 202, 146, 0.13);
+  /* Default Auto Dark Tokens — Chạng vạng ấm Warm Dim (Low-Halation Night Study) */
+  --bg-d: #211F1C;
+  --bg-subtle-d: #1B1917;
+  --surface-d: #292622;
+  --surface-tint-d: #312D28;
+  --border-d: #423D36;
+  --border-subtle-d: #35312B;
+  --heading-d: #EDE6DA;
+  --text-d: #D7D0C3;
+  --muted-d: #A39B8D;
+  --accent-d: #DFA068;
+  --accent-strong-d: #ECC8A3;
+  --accent-ink-d: #1D1712;
+  --accent-wash-d: rgba(223, 160, 104, 0.13);
+  --accent-border-d: rgba(223, 160, 104, 0.34);
+  --success-d: #72C894;
+  --success-wash-d: rgba(114, 200, 148, 0.13);
   --warn-d: #E4B265;
   --warn-wash-d: rgba(228, 178, 101, 0.12);
-  --danger-d: #E8847C;
-  --danger-wash-d: rgba(232, 132, 124, 0.14);
-  --info-d: #8AB4EC;
-  --info-wash-d: rgba(138, 180, 236, 0.14);
-  --hover-d: rgba(236, 242, 247, 0.055);
-  --shadow-sm-d: 0 2px 8px rgba(0, 0, 0, 0.3);
-  --shadow-md-d: 0 14px 36px -8px rgba(0, 0, 0, 0.56);
-  --scroll-thumb-d: #6C7F92;
-  --scroll-track-d: #131B24;
+  --danger-d: #E6877E;
+  --danger-wash-d: rgba(230, 135, 126, 0.14);
+  --info-d: #8EB4EA;
+  --info-wash-d: rgba(142, 180, 234, 0.14);
+  --hover-d: rgba(237, 230, 218, 0.06);
+  --shadow-sm-d: 0 2px 8px rgba(0, 0, 0, 0.28);
+  --shadow-md-d: 0 14px 36px -8px rgba(0, 0, 0, 0.52);
+  --scroll-thumb-d: #7F776B;
+  --scroll-track-d: #1B1917;
 
   /* Fallback defaults (Light) */
   --bg: var(--bg-l);
@@ -180,6 +180,188 @@
   --z-progress: 50;
 
   /* Native browser UI theming */
+  --prose-size: 0.985rem;
+  accent-color: var(--accent);
+  scrollbar-color: var(--scroll-thumb) var(--scroll-track);
+}
+
+/* ==========================================================================
+   5 Named Eye-Care Reading Palettes + Reading Font Scale
+   ========================================================================== */
+html[data-font="sm"] {
+  --prose-size: 0.915rem;
+}
+
+html[data-font="lg"] {
+  --prose-size: 1.07rem;
+}
+
+/* 1. Giấy ấm (Sepia) — Pinned warm paper */
+html[data-theme="sepia"] {
+  color-scheme: light;
+  --bg: var(--bg-l);
+  --bg-subtle: var(--bg-subtle-l);
+  --surface: var(--surface-l);
+  --surface-tint: var(--surface-tint-l);
+  --border: var(--border-l);
+  --border-subtle: var(--border-subtle-l);
+  --heading: var(--heading-l);
+  --text: var(--text-l);
+  --muted: var(--muted-l);
+  --accent: var(--accent-l);
+  --accent-strong: var(--accent-strong-l);
+  --accent-ink: var(--accent-ink-l);
+  --accent-wash: var(--accent-wash-l);
+  --accent-border: var(--accent-border-l);
+  --success: var(--success-l);
+  --success-wash: var(--success-wash-l);
+  --warn: var(--warn-l);
+  --warn-wash: var(--warn-wash-l);
+  --danger: var(--danger-l);
+  --danger-wash: var(--danger-wash-l);
+  --info: var(--info-l);
+  --info-wash: var(--info-wash-l);
+  --hover: var(--hover-l);
+  --shadow-sm: var(--shadow-sm-l);
+  --shadow-md: var(--shadow-md-l);
+  --scroll-thumb: var(--scroll-thumb-l);
+  --scroll-track: var(--scroll-track-l);
+  accent-color: var(--accent);
+  scrollbar-color: var(--scroll-thumb) var(--scroll-track);
+}
+
+/* 2. Xanh trà (Soft Sage) — Eye-relaxing celadon green paper */
+html[data-theme="sage"] {
+  color-scheme: light;
+  --bg: #EBF1EB;
+  --bg-subtle: #E0E9E0;
+  --surface: #F4F8F3;
+  --surface-tint: #E5EEE5;
+  --border: #C2D0C2;
+  --border-subtle: #D3DFD3;
+  --heading: #16231A;
+  --text: #213126;
+  --muted: #4B5E50;
+  --accent: #256044;
+  --accent-strong: #194832;
+  --accent-ink: #FFFFFF;
+  --accent-wash: rgba(37, 96, 68, 0.095);
+  --accent-border: rgba(37, 96, 68, 0.3);
+  --success: #1F6843;
+  --success-wash: rgba(31, 104, 67, 0.11);
+  --warn: #865212;
+  --warn-wash: rgba(134, 82, 18, 0.095);
+  --danger: #9B322A;
+  --danger-wash: rgba(155, 50, 42, 0.1);
+  --info: #225084;
+  --info-wash: rgba(34, 80, 132, 0.1);
+  --hover: rgba(22, 35, 26, 0.055);
+  --shadow-sm: 0 2px 6px rgba(22, 35, 26, 0.06);
+  --shadow-md: 0 12px 32px -8px rgba(22, 35, 26, 0.16);
+  --scroll-thumb: #708575;
+  --scroll-track: #E0E9E0;
+  accent-color: var(--accent);
+  scrollbar-color: var(--scroll-thumb) var(--scroll-track);
+}
+
+/* 3. Sương mai (Mineral Mist) — Soft cool daylight without pure-white glare */
+html[data-theme="mist"] {
+  color-scheme: light;
+  --bg: #EEF2F6;
+  --bg-subtle: #E3EAF0;
+  --surface: #F7FAFC;
+  --surface-tint: #E7EEF5;
+  --border: #C7D2DE;
+  --border-subtle: #D8E1EB;
+  --heading: #101B26;
+  --text: #1F2D3A;
+  --muted: #4A5B6C;
+  --accent: #0E5A6D;
+  --accent-strong: #094453;
+  --accent-ink: #FFFFFF;
+  --accent-wash: rgba(14, 90, 109, 0.09);
+  --accent-border: rgba(14, 90, 109, 0.3);
+  --success: #1B6B46;
+  --success-wash: rgba(27, 107, 70, 0.1);
+  --warn: #8C5310;
+  --warn-wash: rgba(140, 83, 16, 0.09);
+  --danger: #A32F2A;
+  --danger-wash: rgba(163, 47, 42, 0.1);
+  --info: #1F4E8C;
+  --info-wash: rgba(31, 78, 140, 0.1);
+  --hover: rgba(16, 27, 38, 0.05);
+  --shadow-sm: 0 2px 6px rgba(16, 27, 38, 0.06);
+  --shadow-md: 0 12px 32px -8px rgba(16, 27, 38, 0.16);
+  --scroll-thumb: #738496;
+  --scroll-track: #E3EAF0;
+  accent-color: var(--accent);
+  scrollbar-color: var(--scroll-thumb) var(--scroll-track);
+}
+
+/* 4. Chạng vạng (Warm Dim) — Pinned warm low-halation dark */
+html[data-theme="dusk"] {
+  color-scheme: dark;
+  --bg: var(--bg-d);
+  --bg-subtle: var(--bg-subtle-d);
+  --surface: var(--surface-d);
+  --surface-tint: var(--surface-tint-d);
+  --border: var(--border-d);
+  --border-subtle: var(--border-subtle-d);
+  --heading: var(--heading-d);
+  --text: var(--text-d);
+  --muted: var(--muted-d);
+  --accent: var(--accent-d);
+  --accent-strong: var(--accent-strong-d);
+  --accent-ink: var(--accent-ink-d);
+  --accent-wash: var(--accent-wash-d);
+  --accent-border: var(--accent-border-d);
+  --success: var(--success-d);
+  --success-wash: var(--success-wash-d);
+  --warn: var(--warn-d);
+  --warn-wash: var(--warn-wash-d);
+  --danger: var(--danger-d);
+  --danger-wash: var(--danger-wash-d);
+  --info: var(--info-d);
+  --info-wash: var(--info-wash-d);
+  --hover: var(--hover-d);
+  --shadow-sm: var(--shadow-sm-d);
+  --shadow-md: var(--shadow-md-d);
+  --scroll-thumb: var(--scroll-thumb-d);
+  --scroll-track: var(--scroll-track-d);
+  accent-color: var(--accent);
+  scrollbar-color: var(--scroll-thumb) var(--scroll-track);
+}
+
+/* 5. Đêm sâu (Slate Night) — Deep soft slate for dark rooms */
+html[data-theme="night"] {
+  color-scheme: dark;
+  --bg: #11171E;
+  --bg-subtle: #0D1218;
+  --surface: #18212B;
+  --surface-tint: #1F2A37;
+  --border: #2C3B4C;
+  --border-subtle: #22303F;
+  --heading: #E7EEF5;
+  --text: #CBD7E3;
+  --muted: #8FA2B5;
+  --accent: #62C3D8;
+  --accent-strong: #92DCEB;
+  --accent-ink: #081820;
+  --accent-wash: rgba(98, 195, 216, 0.13);
+  --accent-border: rgba(98, 195, 216, 0.34);
+  --success: #68CA92;
+  --success-wash: rgba(104, 202, 146, 0.13);
+  --warn: #E4B265;
+  --warn-wash: rgba(228, 178, 101, 0.12);
+  --danger: #E8847C;
+  --danger-wash: rgba(232, 132, 124, 0.14);
+  --info: #8AB4EC;
+  --info-wash: rgba(138, 180, 236, 0.14);
+  --hover: rgba(231, 238, 245, 0.055);
+  --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.32);
+  --shadow-md: 0 14px 36px -8px rgba(0, 0, 0, 0.58);
+  --scroll-thumb: #6C7F92;
+  --scroll-track: #0D1218;
   accent-color: var(--accent);
   scrollbar-color: var(--scroll-thumb) var(--scroll-track);
 }
@@ -482,31 +664,162 @@ pre {
   display: none;
 }
 
-/* Color-scheme CSS-driven button state (no JS needed to stay synced with OS) */
-.theme-opt {
-  display: inline-flex;
-  align-items: center;
+/* Reading Appearance Trigger & Popover */
+.appearance-trigger {
+  gap: 0.45rem;
 }
 
-.theme-opt-to-light {
-  display: none;
+.swatch-dot {
+  inline-size: 0.92rem;
+  block-size: 0.92rem;
+  border-radius: 50%;
+  background: var(--bg);
+  border: 2px solid var(--accent);
+  flex-shrink: 0;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root:not(:has(> head > meta[name="color-scheme"][content="light"])) .theme-opt-to-dark {
+@supports not selector(:popover-open) {
+  [popover]:not(.\:popover-open) {
     display: none;
   }
-  :root:not(:has(> head > meta[name="color-scheme"][content="light"])) .theme-opt-to-light {
-    display: inline-flex;
+}
+
+.appearance-popover {
+  inline-size: min(21.5rem, calc(100dvw - 1.5rem));
+  padding: 0.9rem;
+  background: var(--surface);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-md);
+}
+
+@supports (position-area: block-end) {
+  .appearance-popover {
+    inset: auto;
+    margin: 0.45rem 0 0;
+    position-area: block-end span-inline-start;
+    position-try-fallbacks: flip-block, flip-inline, flip-block flip-inline;
   }
 }
 
-:root:has(> head > meta[name="color-scheme"][content="dark"]) .theme-opt-to-dark {
-  display: none;
+@supports not (position-area: block-end) {
+  .appearance-popover {
+    position: fixed;
+    inset: calc(var(--header-h) + 0.4rem) 0.9rem auto auto;
+    margin: 0;
+  }
 }
 
-:root:has(> head > meta[name="color-scheme"][content="dark"]) .theme-opt-to-light {
+.ap-heading {
+  font-size: 0.74rem;
+  font-weight: 600;
+  color: var(--muted);
+  margin-block-end: 0.55rem;
+}
+
+.ap-theme-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.35rem;
+}
+
+.ap-theme-btn {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  inline-size: 100%;
+  padding: 0.45rem 0.55rem;
+  background: var(--bg);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  color: var(--text);
+  font-family: var(--font-sans);
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 0.14s var(--ease), background-color 0.14s var(--ease);
+}
+
+.ap-theme-btn:hover {
+  border-color: var(--accent-border);
+}
+
+.ap-theme-btn[aria-pressed="true"] {
+  background: var(--accent-wash);
+  border-color: var(--accent);
+}
+
+.ap-swatch {
+  inline-size: 2rem;
+  block-size: 2rem;
+  border-radius: var(--radius-xs);
+  border: 1px solid var(--border);
   display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-serif);
+  font-weight: 700;
+  font-size: 0.82rem;
+  flex-shrink: 0;
+}
+
+.ap-swatch-auto {
+  background: linear-gradient(135deg, #F4EFE4 0% 50%, #211F1C 50% 100%);
+  border-color: #8E8474;
+}
+
+.ap-theme-meta {
+  display: flex;
+  flex-direction: column;
+  min-inline-size: 0;
+}
+
+.ap-theme-name {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--heading);
+  line-height: 1.25;
+}
+
+.ap-theme-desc {
+  font-size: 0.72rem;
+  color: var(--muted);
+  margin-block-start: 0.1rem;
+}
+
+.ap-section-font {
+  margin-block-start: 0.85rem;
+  padding-block-start: 0.75rem;
+  border-block-start: 1px solid var(--border-subtle);
+}
+
+.ap-font-row {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.35rem;
+}
+
+.ap-font-btn {
+  padding: 0.4rem 0.5rem;
+  background: var(--bg);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-xs);
+  color: var(--muted);
+  font-family: var(--font-sans);
+  font-size: 0.78rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: border-color 0.14s var(--ease), color 0.14s var(--ease), background-color 0.14s var(--ease);
+}
+
+.ap-font-btn:hover {
+  color: var(--heading);
+}
+
+.ap-font-btn[aria-pressed="true"] {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--accent-ink);
 }
 
 /* ==========================================================================
@@ -1373,8 +1686,8 @@ pre {
    Prose & Chapter Component Styles (Supports all 37 existing chapters)
    ========================================================================== */
 .prose {
-  font-size: 0.975rem;
-  line-height: 1.76;
+  font-size: var(--prose-size);
+  line-height: 1.78;
   color: var(--text);
 }
 
@@ -2472,7 +2785,8 @@ pre {
     display: none;
   }
   .search-trigger-text,
-  .search-kbd {
+  .search-kbd,
+  .appearance-label {
     display: none;
   }
   .search-trigger {
