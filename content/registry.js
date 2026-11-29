@@ -37,5 +37,11 @@ window.HUB = {
   collections: [],
   register(collection) {
     this.collections.push(collection);
+  },
+  extendGroups(collectionId, groups) {
+    const col = this.collections.find((c) => c.id === collectionId);
+    if (col && Array.isArray(groups)) {
+      col.groups.push(...groups);
+    }
   }
 };
