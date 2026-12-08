@@ -41,6 +41,10 @@
   --shadow-md-l: 0 12px 32px -8px rgba(32, 28, 23, 0.18);
   --scroll-thumb-l: #857B6C;
   --scroll-track-l: #EAE3D4;
+  --resume-l: #0E5A6D;
+  --resume-ink-l: #FFFFFF;
+  --resume-wash-l: rgba(14, 90, 109, 0.08);
+  --resume-border-l: rgba(14, 90, 109, 0.28);
 
   /* Default Auto Dark Tokens — Chạng vạng ấm Warm Dim (Low-Halation Night Study) */
   --bg-d: #211F1C;
@@ -70,6 +74,10 @@
   --shadow-md-d: 0 14px 36px -8px rgba(0, 0, 0, 0.52);
   --scroll-thumb-d: #7F776B;
   --scroll-track-d: #1B1917;
+  --resume-d: #62C3D8;
+  --resume-ink-d: #081820;
+  --resume-wash-d: rgba(98, 195, 216, 0.11);
+  --resume-border-d: rgba(98, 195, 216, 0.32);
 
   /* Fallback defaults (Light) */
   --bg: var(--bg-l);
@@ -99,6 +107,10 @@
   --shadow-md: var(--shadow-md-l);
   --scroll-thumb: var(--scroll-thumb-l);
   --scroll-track: var(--scroll-track-l);
+  --resume: var(--resume-l);
+  --resume-ink: var(--resume-ink-l);
+  --resume-wash: var(--resume-wash-l);
+  --resume-border: var(--resume-border-l);
 
   @media (prefers-color-scheme: dark) {
     --bg: var(--bg-d);
@@ -128,6 +140,10 @@
     --shadow-md: var(--shadow-md-d);
     --scroll-thumb: var(--scroll-thumb-d);
     --scroll-track: var(--scroll-track-d);
+    --resume: var(--resume-d);
+    --resume-ink: var(--resume-ink-d);
+    --resume-wash: var(--resume-wash-d);
+    --resume-border: var(--resume-border-d);
   }
 
   @supports (color: light-dark(white, black)) {
@@ -158,6 +174,10 @@
     --shadow-md: light-dark(var(--shadow-md-l), var(--shadow-md-d));
     --scroll-thumb: light-dark(var(--scroll-thumb-l), var(--scroll-thumb-d));
     --scroll-track: light-dark(var(--scroll-track-l), var(--scroll-track-d));
+    --resume: light-dark(var(--resume-l), var(--resume-d));
+    --resume-ink: light-dark(var(--resume-ink-l), var(--resume-ink-d));
+    --resume-wash: light-dark(var(--resume-wash-l), var(--resume-wash-d));
+    --resume-border: light-dark(var(--resume-border-l), var(--resume-border-d));
   }
 
   /* Typography & Geometry */
@@ -226,6 +246,10 @@ html[data-theme="sepia"] {
   --shadow-md: var(--shadow-md-l);
   --scroll-thumb: var(--scroll-thumb-l);
   --scroll-track: var(--scroll-track-l);
+  --resume: var(--resume-l);
+  --resume-ink: var(--resume-ink-l);
+  --resume-wash: var(--resume-wash-l);
+  --resume-border: var(--resume-border-l);
   accent-color: var(--accent);
   scrollbar-color: var(--scroll-thumb) var(--scroll-track);
 }
@@ -260,6 +284,10 @@ html[data-theme="sage"] {
   --shadow-md: 0 12px 32px -8px rgba(22, 35, 26, 0.16);
   --scroll-thumb: #708575;
   --scroll-track: #E0E9E0;
+  --resume: #B45309;
+  --resume-ink: #FFFFFF;
+  --resume-wash: rgba(180, 83, 9, 0.085);
+  --resume-border: rgba(180, 83, 9, 0.28);
   accent-color: var(--accent);
   scrollbar-color: var(--scroll-thumb) var(--scroll-track);
 }
@@ -294,6 +322,10 @@ html[data-theme="mist"] {
   --shadow-md: 0 12px 32px -8px rgba(16, 27, 38, 0.16);
   --scroll-thumb: #738496;
   --scroll-track: #E3EAF0;
+  --resume: #B45309;
+  --resume-ink: #FFFFFF;
+  --resume-wash: rgba(180, 83, 9, 0.08);
+  --resume-border: rgba(180, 83, 9, 0.28);
   accent-color: var(--accent);
   scrollbar-color: var(--scroll-thumb) var(--scroll-track);
 }
@@ -328,6 +360,10 @@ html[data-theme="dusk"] {
   --shadow-md: var(--shadow-md-d);
   --scroll-thumb: var(--scroll-thumb-d);
   --scroll-track: var(--scroll-track-d);
+  --resume: var(--resume-d);
+  --resume-ink: var(--resume-ink-d);
+  --resume-wash: var(--resume-wash-d);
+  --resume-border: var(--resume-border-d);
   accent-color: var(--accent);
   scrollbar-color: var(--scroll-thumb) var(--scroll-track);
 }
@@ -362,6 +398,10 @@ html[data-theme="night"] {
   --shadow-md: 0 14px 36px -8px rgba(0, 0, 0, 0.58);
   --scroll-thumb: #6C7F92;
   --scroll-track: #0D1218;
+  --resume: #E8AD57;
+  --resume-ink: #1D1508;
+  --resume-wash: rgba(232, 173, 87, 0.11);
+  --resume-border: rgba(232, 173, 87, 0.32);
   accent-color: var(--accent);
   scrollbar-color: var(--scroll-thumb) var(--scroll-track);
 }
@@ -1166,21 +1206,109 @@ pre {
   text-wrap: pretty;
 }
 
-/* Daily Digest Featured Strip & Quiz Reveal */
-.daily-banner {
-  margin-block-end: 1rem;
-  background: linear-gradient(135deg, var(--accent-wash), var(--surface) 62%);
-  border-color: var(--accent-border);
+/* Daily Digest Hero Banner & Quiz Reveal */
+.daily-hero {
+  position: relative;
+  padding: 1.7rem 1.85rem 1.6rem;
+  margin-block-end: 0.95rem;
+  background: linear-gradient(135deg, var(--accent-wash) 0%, var(--surface) 58%, var(--surface-tint) 100%);
+  border: 1px solid var(--accent-border);
+  border-inline-start: 4px solid var(--accent);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-md);
 }
 
-.daily-badge {
-  display: inline-block;
-  font-size: 0.72rem;
+.daily-hero-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  margin-block-end: 0.85rem;
+}
+
+.daily-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.24rem 0.68rem;
+  background: var(--accent-wash);
+  border: 1px solid var(--accent-border);
+  border-radius: 999px;
+  font-size: 0.74rem;
   font-weight: 700;
   letter-spacing: 0.04em;
   text-transform: uppercase;
   color: var(--accent);
-  margin-block-end: 0.25rem;
+}
+
+.daily-pill-dot {
+  inline-size: 0.46rem;
+  block-size: 0.46rem;
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+.daily-hero.is-done .daily-pill {
+  background: var(--success-wash);
+  border-color: transparent;
+  color: var(--success);
+}
+
+.daily-hero.is-done .daily-pill-dot {
+  background: var(--success);
+}
+
+.daily-issue-meta {
+  font-size: 0.78rem;
+  font-weight: 500;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.daily-hero-title {
+  font-family: var(--font-serif);
+  font-size: clamp(1.38rem, 2.25vw, 1.72rem);
+  font-weight: 700;
+  color: var(--heading);
+  line-height: 1.26;
+  letter-spacing: -0.015em;
+  margin: 0 0 0.55rem;
+  max-inline-size: 44ch;
+  text-wrap: balance;
+}
+
+.daily-hero-desc {
+  margin: 0 0 1.25rem;
+  font-size: 0.93rem;
+  line-height: 1.62;
+  color: var(--muted);
+  max-inline-size: 62ch;
+}
+
+.daily-hero-actions {
+  display: flex;
+  align-items: center;
+  gap: 1.15rem;
+  flex-wrap: wrap;
+}
+
+.btn-primary.btn-hero {
+  padding: 0.7rem 1.28rem;
+  font-size: 0.9rem;
+  border-radius: var(--radius-sm);
+  box-shadow: var(--shadow-sm);
+}
+
+.daily-archive-link {
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: var(--accent);
+  text-decoration: none;
+}
+
+.daily-archive-link:hover {
+  text-decoration: underline;
 }
 
 .track-panel.is-daily {
@@ -1218,37 +1346,103 @@ pre {
   margin: 0.55rem 0 0;
 }
 
-/* Continue Reading Strip */
+/* Continue Reading Compact Strip (Distinct Accent Color) */
 .continue-banner {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 1.25rem;
-  padding: 1.05rem 1.25rem;
-  margin-block-end: 2.5rem;
-  background: var(--surface);
-  border: 1px solid var(--border);
+  gap: 1rem;
+  padding: 0.72rem 1.05rem;
+  margin-block-end: 2.35rem;
+  background: linear-gradient(90deg, var(--resume-wash), var(--surface) 68%);
+  border: 1px solid var(--resume-border);
+  border-inline-start: 3.5px solid var(--resume);
   border-radius: var(--radius-md);
   box-shadow: var(--shadow-sm);
+}
+
+.continue-left {
+  display: flex;
+  align-items: center;
+  gap: 0.78rem;
+  min-inline-size: 0;
+}
+
+.continue-icon {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  inline-size: 2.05rem;
+  block-size: 2.05rem;
+  border-radius: var(--radius-sm);
+  background: var(--resume-wash);
+  color: var(--resume);
+}
+
+.continue-icon svg {
+  inline-size: 1.02rem;
+  block-size: 1.02rem;
 }
 
 .continue-info {
   min-inline-size: 0;
 }
 
+.continue-eyebrow {
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--resume);
+  line-height: 1.2;
+}
+
 .continue-title {
-  font-family: var(--font-serif);
-  font-size: 1.12rem;
+  font-family: var(--font-sans);
+  font-size: 0.94rem;
   font-weight: 600;
   color: var(--heading);
-  line-height: 1.32;
+  line-height: 1.35;
+  margin-block-start: 0.12rem;
 }
 
 .continue-sub {
-  font-size: 0.82rem;
+  font-size: 0.77rem;
   color: var(--muted);
-  margin-block-start: 0.2rem;
+  margin-block-start: 0.12rem;
   font-variant-numeric: tabular-nums;
+}
+
+.btn-resume {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.45rem 0.88rem;
+  background: var(--resume);
+  color: var(--resume-ink);
+  border: 1px solid var(--resume);
+  border-radius: var(--radius-sm);
+  text-decoration: none;
+  font-size: 0.8rem;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: opacity 0.15s var(--ease), transform 0.1s var(--ease);
+}
+
+.btn-resume:hover {
+  opacity: 0.91;
+}
+
+.btn-resume:active {
+  transform: scale(0.98);
+}
+
+.btn-resume svg {
+  inline-size: 0.88rem;
+  block-size: 0.88rem;
 }
 
 .btn-primary {
@@ -2868,6 +3062,9 @@ pre {
   }
   .article-header h1 {
     font-size: 1.62rem;
+  }
+  .daily-hero {
+    padding: 1.25rem 1.15rem;
   }
   .continue-banner {
     flex-direction: column;

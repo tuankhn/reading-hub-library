@@ -12,6 +12,7 @@
     check: `<svg class="sb-read-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>`,
     checkInline: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>`,
     circle: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/></svg>`,
+    bookmark: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>`,
     arrowRight: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="13 6 19 12 13 18"/></svg>`
   };
 
@@ -476,17 +477,24 @@
     if (!dailyCol || !dailyCol._chapters.length) return "";
     const latest = dailyCol._chapters[0];
     const done = isRead(latest.id);
-    return `<div class="continue-banner daily-banner">
-      <div class="continue-info">
-        <div class="daily-badge">${done ? "Đã đọc số mới nhất" : "Bản tin Sáng · Đọc gọn 3 phút"}</div>
-        <div class="continue-title">${escapeHtml(latest.title)}</div>
-        <div class="continue-sub">Ôn 1 khái niệm cốt lõi kèm ví dụ thực tế + 3 tin công nghệ AI/Data · Hiện có ${dailyCol._chapters.length} số</div>
+    return `<section class="daily-hero${done ? " is-done" : ""}" aria-label="Bản tin Sáng mới nhất">
+      <div class="daily-hero-top">
+        <span class="daily-pill">
+          <span class="daily-pill-dot" aria-hidden="true"></span>
+          <span>${done ? "Đã đọc số hôm nay" : "Bản tin Sáng · Đọc gọn 3 phút"}</span>
+        </span>
+        <span class="daily-issue-meta">Cập nhật 7:00 sáng · Hiện có ${dailyCol._chapters.length} số</span>
       </div>
-      <a class="btn-primary" href="${chapterHref(latest)}">
-        <span>${done ? "Xem lại số mới nhất" : "Đọc bản tin hôm nay"}</span>
-        ${ICONS.arrowRight}
-      </a>
-    </div>`;
+      <h2 class="daily-hero-title">${escapeHtml(latest.title)}</h2>
+      <p class="daily-hero-desc">Mỗi ngày 1 khái niệm cốt lõi kèm ví dụ thực tế (DE · AI/LLM · DWH) giúp chống quên kiến thức cũ, kèm 3 tin công nghệ chọn lọc liên quan trực tiếp tới ngành.</p>
+      <div class="daily-hero-actions">
+        <a class="btn-primary btn-hero" href="${chapterHref(latest)}">
+          <span>${done ? "Xem lại số mới nhất" : "Đọc bản tin hôm nay"}</span>
+          ${ICONS.arrowRight}
+        </a>
+        <a class="daily-archive-link" href="#space/notes">Xem các số khác →</a>
+      </div>
+    </section>`;
   }
 
   function renderContinueBannerHtml() {
@@ -494,11 +502,15 @@
     const lastCh = store.last && store.last.ch ? CHAPTER_MAP[store.last.ch] : null;
     if (lastCh) {
       return `<div class="continue-banner">
-        <div class="continue-info">
-          <div class="continue-title">Đọc tiếp: ${escapeHtml(lastCh.title)}</div>
-          <div class="continue-sub">${escapeHtml(lastCh.collectionTitle)} · Đã hoàn thành ${totalDone}/${ALL_CHAPTERS.length} bài trên toàn hệ thống</div>
+        <div class="continue-left">
+          <span class="continue-icon" aria-hidden="true">${ICONS.bookmark}</span>
+          <div class="continue-info">
+            <div class="continue-eyebrow">Đọc tiếp bài đang dở</div>
+            <div class="continue-title">${escapeHtml(lastCh.title)}</div>
+            <div class="continue-sub">${escapeHtml(lastCh.collectionTitle)} · Hoàn thành ${totalDone}/${ALL_CHAPTERS.length} bài</div>
+          </div>
         </div>
-        <a class="btn-primary" href="${chapterHref(lastCh)}">
+        <a class="btn-resume" href="${chapterHref(lastCh)}">
           <span>Tiếp tục đọc</span>
           ${ICONS.arrowRight}
         </a>
@@ -507,11 +519,15 @@
     const startCol = COLLECTION_MAP["de-platform"] || HUB.collections[0];
     const first = startCol._chapters[0];
     return `<div class="continue-banner">
-      <div class="continue-info">
-        <div class="continue-title">Bắt đầu hành trình tại Reading Hub</div>
-        <div class="continue-sub">Hai không gian tách bạch: Kiến thức tự biên soạn (Data Engineering &amp; EDAI-2 riêng) và Thư viện 10 đầu sách tham khảo.</div>
+      <div class="continue-left">
+        <span class="continue-icon" aria-hidden="true">${ICONS.bookmark}</span>
+        <div class="continue-info">
+          <div class="continue-eyebrow">Bắt đầu lộ trình đọc</div>
+          <div class="continue-title">${escapeHtml(first.title)}</div>
+          <div class="continue-sub">Kiến thức tự biên soạn (DE &amp; EDAI-2) và Thư viện 10 đầu sách tham khảo</div>
+        </div>
       </div>
-      <a class="btn-primary" href="${chapterHref(first)}">
+      <a class="btn-resume" href="${chapterHref(first)}">
         <span>Mở bài đầu tiên</span>
         ${ICONS.arrowRight}
       </a>
