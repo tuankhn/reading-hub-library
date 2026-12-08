@@ -471,6 +471,24 @@
   }
 
   // ---- Render Directory Views (Overview / Notes Space / Books Space) ----
+  function renderDailyBannerHtml() {
+    const dailyCol = COLLECTION_MAP["daily-digest"];
+    if (!dailyCol || !dailyCol._chapters.length) return "";
+    const latest = dailyCol._chapters[0];
+    const done = isRead(latest.id);
+    return `<div class="continue-banner daily-banner">
+      <div class="continue-info">
+        <div class="daily-badge">${done ? "Đã đọc số mới nhất" : "Bản tin Sáng · Đọc gọn 3 phút"}</div>
+        <div class="continue-title">${escapeHtml(latest.title)}</div>
+        <div class="continue-sub">Ôn 1 khái niệm cốt lõi kèm ví dụ thực tế + 3 tin công nghệ AI/Data · Hiện có ${dailyCol._chapters.length} số</div>
+      </div>
+      <a class="btn-primary" href="${chapterHref(latest)}">
+        <span>${done ? "Xem lại số mới nhất" : "Đọc bản tin hôm nay"}</span>
+        ${ICONS.arrowRight}
+      </a>
+    </div>`;
+  }
+
   function renderContinueBannerHtml() {
     const totalDone = ALL_CHAPTERS.filter((c) => isRead(c.id)).length;
     const lastCh = store.last && store.last.ch ? CHAPTER_MAP[store.last.ch] : null;
@@ -526,7 +544,7 @@
             })
             .join("");
 
-          return `<section class="track-panel">
+          return `<section class="track-panel${track.id === "daily-digest" ? " is-daily" : ""}">
             <div class="track-panel-head">
               <h3>${escapeHtml(track.title)}</h3>
               <p>${escapeHtml(track.description || track.sub || "")}</p>
@@ -597,6 +615,7 @@
         <h1> Kho lưu trữ Kiến thức &amp; Thư viện Sách kỹ thuật</h1>
         <p>Tổ chức tách bạch thành hai khu vực độc lập: <strong>Kiến thức tự biên soạn</strong> (chia riêng Data Engineering và EDAI-2 AI/LLM) và <strong>Sách học thêm</strong> (10 đầu sách tham khảo nền tảng).</p>
       </header>
+      ${renderDailyBannerHtml()}
       ${renderContinueBannerHtml()}
       <section class="space-block" aria-labelledby="secNotesHeading">
         <div class="space-block-head">
