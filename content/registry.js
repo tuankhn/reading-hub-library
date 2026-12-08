@@ -35,8 +35,14 @@ window.HUB = {
     { id: "data-engineering-books", title: "Data Engineering Foundations & Patterns", description: "Vòng đời kỹ thuật dữ liệu, mẫu thiết kế pipeline và lộ trình nền tảng." }
   ],
   collections: [],
+  quickViews: Object.create(null),
   register(collection) {
     this.collections.push(collection);
+  },
+  registerQuickViews(map) {
+    if (map && typeof map === "object") {
+      Object.assign(this.quickViews, map);
+    }
   },
   extendGroups(collectionId, groups) {
     const col = this.collections.find((c) => c.id === collectionId);

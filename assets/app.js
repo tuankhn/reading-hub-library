@@ -126,6 +126,7 @@
   const copyLessonBtn = document.getElementById("copyLessonBtn");
   const downloadMdBtn = document.getElementById("downloadMdBtn");
   const partStripEl = document.getElementById("partStrip");
+  const viewModeBarEl = document.getElementById("viewModeBar");
   const articleBodyEl = document.getElementById("articleBody");
   const chapterPagerEl = document.getElementById("chapterPager");
   const tocRailEl = document.getElementById("tocRail");
@@ -140,6 +141,7 @@
   let activeNotesTrackId = "de-platform"; // Selected track inside "notes"
   let activeBookId = "dwt"; // Expanded book inside "books"
   let currentChapter = null;
+  let currentViewMode = "quick"; // "quick" (default when available) | "full"
   let lastActiveTocId = null;
   const collapsedGroups = new Set();
 
@@ -872,19 +874,16 @@
     `;
 
     articleTitleEl.textContent = ch.title;
-    articleBodyEl.innerHTML = ch.html;
-    if (window.enhanceArticleDom) window.enhanceArticleDom(articleBodyEl);
 
-    const mins = estimateReadMinutes(articleBodyEl.textContent);
-    const posLabel = `Bài ${ch.indexInCol + 1}/${col._chapters.length}`;
-    articleMetaInfoEl.textContent = `${posLabel} · ≈ ${mins} phút đọc`;
+    const hasQuick = Boolean(HUB.quickViews && HUB.quickViews[ch.id]);
+    currentViewMode = hasQuick ? "quick" : "full";
+    renderChapterBody(col, ch);
 
     store.last = { book: col.id, group: ch.groupId, ch: ch.id };
     saveStore();
 
     renderReadButtonState();
     buildPartStrip(col, ch);
-    buildArticleToc();
     buildChapterPager(col, ch);
     renderSidebars();
 
@@ -901,6 +900,64 @@
     if (mainScroll.scrollHeight - mainScroll.clientHeight < 40) {
       setRead(ch.id, true);
     }
+  }
+
+  function renderChapterBody(col, ch) {
+    const quickHtml = HUB.quickViews && HUB.quickViews[ch.id];
+    const hasQuick = Boolean(quickHtml);
+    const isQuick = hasQuick && currentViewMode === "quick";
+
+    if (hasQuick && viewModeBarEl) {
+      viewModeBarEl.hidden = false;
+      viewModeBarEl.innerHTML = `
+        <div class="view-mode-pills">
+          <button type="button" class="view-mode-btn" data-view-mode="quick" aria-pressed="${isQuick}">
+            <span>Cô đọng Thực chiến</span>
+          </button>
+          <button type="button" class="view-mode-btn" data-view-mode="full" aria-pressed="${!isQuick}">
+            <span>Bản đầy đủ (Slide chi tiết)</span>
+          </button>
+        </div>
+        <span class="view-mode-hint">${isQuick ? "Đọc nhanh ~3 phút · Tập trung bản chất &amp; ví dụ thực tế" : "Toàn bộ ghi chép chi tiết &amp; bảng tra cứu từ slide"}</span>
+      `;
+      viewModeBarEl.querySelectorAll("[data-view-mode]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const next = btn.dataset.viewMode;
+          if (next === currentViewMode) return;
+          currentViewMode = next;
+          renderChapterBody(col, ch);
+          mainScroll.scrollTo({ top: 0, behavior: "smooth" });
+        });
+      });
+    } else if (viewModeBarEl) {
+      viewModeBarEl.hidden = true;
+      viewModeBarEl.innerHTML = "";
+    }
+
+    const switchFooter = isQuick
+      ? `<div class="quick-switch-foot">
+           <span>Cần tra cứu công thức, bảng số liệu hay chi tiết từng slide?</span>
+           <button type="button" class="quick-switch-btn" data-open-full="1">Mở Bản đầy đủ →</button>
+         </div>`
+      : "";
+
+    articleBodyEl.innerHTML = (isQuick ? quickHtml : ch.html) + switchFooter;
+    if (window.enhanceArticleDom) window.enhanceArticleDom(articleBodyEl);
+
+    const openFullBtn = articleBodyEl.querySelector("[data-open-full]");
+    if (openFullBtn) {
+      openFullBtn.addEventListener("click", () => {
+        currentViewMode = "full";
+        renderChapterBody(col, ch);
+        mainScroll.scrollTo({ top: 0, behavior: "smooth" });
+      });
+    }
+
+    const mins = estimateReadMinutes(articleBodyEl.textContent);
+    const posLabel = `Bài ${ch.indexInCol + 1}/${col._chapters.length}`;
+    const modeTag = hasQuick ? (isQuick ? " · Cô đọng" : " · Đầy đủ") : "";
+    articleMetaInfoEl.textContent = `${posLabel} · ≈ ${mins} phút đọc${modeTag}`;
+    buildArticleToc();
   }
 
   function setPrimaryNavCurrent(routeKey) {
