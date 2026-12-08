@@ -133,13 +133,37 @@
   const desktopSidebarMount = document.getElementById("desktopSidebarMount");
   const mobileSidebarMount = document.getElementById("mobileSidebarMount");
   const backToTopBtn = document.getElementById("backToTopBtn");
+  const focusModeBtn = document.getElementById("focusModeBtn");
 
   // UI State
   let activeSpace = "notes"; // Sidebar tab: "notes" | "books"
   let activeNotesTrackId = "de-platform"; // Selected track inside "notes"
   let activeBookId = "dwt"; // Expanded book inside "books"
   let currentChapter = null;
+  let lastActiveTocId = null;
   const collapsedGroups = new Set();
+
+  const SIDEBAR_TRACK_LABELS = {
+    "de-platform": "Data Engineering",
+    edai2: "EDAI-2 · AI & LLM",
+    "daily-digest": "Bản tin Sáng"
+  };
+
+  function collapseOtherGroups(col, keepGroupId) {
+    if (!col || col.groups.length <= 1) return;
+    col.groups.forEach((g) => {
+      const key = `${col.id}:${g.id}`;
+      if (g.id === keepGroupId) collapsedGroups.delete(key);
+      else collapsedGroups.add(key);
+    });
+  }
+
+  // Collapse non-first groups on initial boot so sidebar stays calm & scannable
+  HUB.collections.forEach((col) => {
+    if (col.groups.length > 1) {
+      collapseOtherGroups(col, col.groups[0].id);
+    }
+  });
 
   // ---- Header Counts ----
   function updateHeaderCounts() {
@@ -246,9 +270,38 @@
       applyReadingTheme(e.newValue || "auto", false);
     } else if (e.key === "reading-hub.font") {
       applyReadingFont(e.newValue || "md", false);
+    } else if (e.key === "reading-hub.focus") {
+      applyFocusMode(e.newValue === "on", false);
     }
   });
 
+  // ---- Focus Mode (Hide Sidebar + TOC for distraction-free reading) ----
+  function isFocusMode() {
+    return document.documentElement.dataset.focus === "on";
+  }
+
+  function applyFocusMode(enabled, persist = true) {
+    if (enabled) {
+      document.documentElement.dataset.focus = "on";
+    } else {
+      delete document.documentElement.dataset.focus;
+    }
+    if (focusModeBtn) {
+      focusModeBtn.setAttribute("aria-pressed", String(Boolean(enabled)));
+    }
+    if (persist) {
+      try {
+        if (enabled) localStorage.setItem("reading-hub.focus", "on");
+        else localStorage.removeItem("reading-hub.focus");
+      } catch {}
+    }
+  }
+
+  focusModeBtn?.addEventListener("click", () => {
+    applyFocusMode(!isFocusMode(), true);
+  });
+
+  applyFocusMode(isFocusMode(), false);
   syncAppearanceControls();
 
   // ---- Mobile Navigation Drawer (<dialog> + scroll-snap + IntersectionObserver) ----
@@ -359,10 +412,12 @@
          </div>`
       : "";
 
-    const spaceTabs = `<div class="sb-space-tabs" role="group" aria-label="Chọn khu vực mục lục">
-      <button type="button" class="sb-space-btn" data-sb-space="notes" aria-pressed="${activeSpace === "notes"}">Kiến thức riêng</button>
-      <button type="button" class="sb-space-btn" data-sb-space="books" aria-pressed="${activeSpace === "books"}">Sách học thêm</button>
-    </div>`;
+    const spaceTabs = isMobile
+      ? `<div class="sb-space-tabs" role="group" aria-label="Chọn khu vực mục lục">
+          <button type="button" class="sb-space-btn" data-sb-space="notes" aria-pressed="${activeSpace === "notes"}">Kiến thức riêng</button>
+          <button type="button" class="sb-space-btn" data-sb-space="books" aria-pressed="${activeSpace === "books"}">Sách học thêm</button>
+        </div>`
+      : "";
 
     let bodyHtml = "";
     if (activeSpace === "notes") {
@@ -370,23 +425,23 @@
         .map((track) => {
           const p = collectionProgress(track);
           const isCurrent = track.id === activeTrack.id;
+          const shortTitle = SIDEBAR_TRACK_LABELS[track.id] || track.title;
           return `<button type="button" class="track-btn" data-select-track="${escapeHtml(track.id)}" aria-current="${isCurrent}">
-            <span class="track-btn-main">
-              <span class="track-btn-title">${escapeHtml(track.title)}</span>
-              <span class="track-btn-sub">${p.total} bài học · ${track.groups.length} phần</span>
-            </span>
+            <span class="track-btn-title">${escapeHtml(shortTitle)}</span>
             <span class="track-btn-prog" data-col-prog="${escapeHtml(track.id)}">${p.done}/${p.total}</span>
           </button>`;
         })
         .join("");
 
       bodyHtml = `
-        <div class="sb-section-heading">
-          <span>Chọn chuyên đề (tách riêng)</span>
-          <a class="text-link" href="#space/notes" style="font-size:0.74rem">Tất cả</a>
+        <div class="sb-sticky-top">
+          <div class="sb-section-heading">
+            <span>Chuyên đề</span>
+            <a class="text-link" href="#space/notes" style="font-size:0.72rem">Tất cả</a>
+          </div>
+          <div class="track-switcher">${switcherHtml}</div>
         </div>
-        <div class="track-switcher">${switcherHtml}</div>
-        <div class="sb-section-heading"><span>Mục lục · ${escapeHtml(activeTrack.title)}</span></div>
+        <div class="sb-section-heading sb-toc-label"><span>Mục lục</span></div>
         ${renderGroupTreeMarkup(activeTrack)}
       `;
     } else {
@@ -706,22 +761,28 @@
   }
 
   function buildArticleToc() {
-    const headings = articleBodyEl.querySelectorAll("h3, .callout-title");
+    let headings = Array.from(articleBodyEl.querySelectorAll("h3"));
+    if (!headings.length) {
+      headings = Array.from(articleBodyEl.querySelectorAll("h4"));
+    }
     if (!headings.length) {
       tocRailEl.hidden = true;
       tocListEl.innerHTML = "";
+      lastActiveTocId = null;
       return;
     }
     tocRailEl.hidden = false;
     tocListEl.innerHTML = "";
+    lastActiveTocId = null;
     headings.forEach((h, idx) => {
       const id = `${currentChapter.id}-sec-${idx}`;
       h.id = id;
       const a = document.createElement("a");
       a.href = `#${id}`;
-      a.textContent = h.textContent.trim();
+      const rawText = h.textContent.trim();
+      a.textContent = rawText.replace(/\s*—\s*Bài\s+[\d–-]+\s*·\s*/i, " · ");
       a.dataset.tocTarget = id;
-      if (h.tagName !== "H3") a.className = "toc-sub";
+      if (idx === 0) a.classList.add("is-active");
       a.addEventListener("click", (e) => {
         e.preventDefault();
         h.scrollIntoView({ behavior: "smooth", block: "start" });
@@ -789,8 +850,8 @@
     if (col.space === "notes") activeNotesTrackId = col.id;
     else activeBookId = col.id;
 
-    // Ensure current group is expanded in sidebar
-    collapsedGroups.delete(`${col.id}:${ch.groupId}`);
+    // Keep sidebar calm: expand only the active group by default
+    collapseOtherGroups(col, ch.groupId);
 
     directoryView.hidden = true;
     readingView.hidden = false;
@@ -911,14 +972,22 @@
         activeId = links[links.length - 1].dataset.tocTarget;
       } else {
         const containerTop = mainScroll.getBoundingClientRect().top;
+        const threshold = Math.max(160, Math.round(mainScroll.clientHeight * 0.3));
         links.forEach((a) => {
           const el = document.getElementById(a.dataset.tocTarget);
-          if (el && el.getBoundingClientRect().top - containerTop < 130) {
+          if (el && el.getBoundingClientRect().top - containerTop < threshold) {
             activeId = a.dataset.tocTarget;
           }
         });
       }
-      links.forEach((a) => a.classList.toggle("is-active", a.dataset.tocTarget === activeId));
+      if (activeId !== lastActiveTocId) {
+        lastActiveTocId = activeId;
+        links.forEach((a) => {
+          const on = a.dataset.tocTarget === activeId;
+          a.classList.toggle("is-active", on);
+          if (on) a.scrollIntoView({ block: "nearest" });
+        });
+      }
     },
     { passive: true }
   );
@@ -1133,6 +1202,11 @@
     if (e.key === "/") {
       e.preventDefault();
       openSearchDialog();
+      return;
+    }
+    if ((e.key === "f" || e.key === "F") && !searchDialog.open && !drawer.open) {
+      e.preventDefault();
+      applyFocusMode(!isFocusMode(), true);
       return;
     }
     if (!currentChapter || searchDialog.open || drawer.open) return;
